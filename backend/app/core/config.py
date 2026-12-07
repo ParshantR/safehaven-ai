@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     )
     farm_temperature: float | None = None  # GPT-5 models only allow the default
 
+    # Frontend addresses allowed to call the API
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
     model_config = SettingsConfigDict(env_file=ENV_FILE_PATH)
 
 
