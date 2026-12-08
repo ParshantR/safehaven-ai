@@ -1,5 +1,5 @@
 # SafeHaven HR & Compliance AI Assistant
-![CI](https://github.com/rpt9kor-ux/safehaven-ai/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/ParshantR/safehaven-ai/actions/workflows/ci.yml/badge.svg)
 
 An HR and policy-compliance assistant built with Retrieval-Augmented
 Generation (RAG). Employees ask questions in plain English and get answers
