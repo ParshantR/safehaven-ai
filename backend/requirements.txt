@@ -10,3 +10,4 @@ pypdf
 qdrant-client
 fastembed
 google-genai
+httpx
