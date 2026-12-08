@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiDelete, apiGet, apiPatch, apiUpload } from "../api/client";
+import useAutoClear from "../hooks/useAutoClear";
 
 export default function DocumentsPanel() {
   const [documents, setDocuments] = useState([]);
@@ -9,6 +10,9 @@ export default function DocumentsPanel() {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+
+  useAutoClear(message, setMessage);
+  useAutoClear(error, setError);
 
   const load = useCallback(async () => {
     try {

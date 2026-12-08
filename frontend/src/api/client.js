@@ -20,6 +20,11 @@ async function request(path, options = {}) {
   const response = await fetch(`${API_URL}${path}`, { ...options, headers });
 
   if (!response.ok) {
+    if (response.status === 401 && token && !path.startsWith("/auth/login")) {
+      clearToken();
+      window.location.href = "/login";
+      throw new ApiError(401, "Your session expired. Please sign in again.");
+    }
     let message = `Request failed (${response.status})`;
     try {
       const data = await response.json();

@@ -114,7 +114,13 @@ export default function Chat() {
           {messages.map((m, i) => (
             <MessageBubble key={m.id ?? i} message={m} />
           ))}
-          {sending && <p className="muted typing">Searching policies...</p>}
+          {sending && (
+            <div className="bubble-row left">
+              <div className="bubble bubble-ai typing-dots">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          )}
           <div ref={bottomRef} />
         </div>
 

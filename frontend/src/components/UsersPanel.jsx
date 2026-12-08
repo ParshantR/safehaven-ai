@@ -7,6 +7,8 @@ export default function UsersPanel() {
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
 
+  useAutoClear(error, setError);
+
   const load = useCallback(async () => {
     try {
       setUsers(await apiGet("/admin/users"));
