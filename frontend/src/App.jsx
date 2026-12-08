@@ -4,6 +4,7 @@ import { useAuth } from "./context/AuthContext";
 import Chat from "./pages/Chat";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Admin from "./pages/Admin";
 
 function NavBar() {
   const { user, logout } = useAuth();
@@ -15,6 +16,7 @@ function NavBar() {
         {user ? (
           <>
             <Link to="/chat">Chat</Link>
+            {user.role === "hr_admin" && <Link to="/admin">Admin</Link>}
             <span className="muted">{user.email}</span>
             <button className="link-button" onClick={logout}>
               Log out
@@ -44,6 +46,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <Chat />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute role="hr_admin">
+              <Admin />
             </ProtectedRoute>
           }
         />

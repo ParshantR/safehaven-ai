@@ -13,6 +13,7 @@ from app.models.user import User, UserRole
 from app.schemas.document import DocumentRead
 from app.services.pdf_processor import PDFProcessingError, process_pdf
 from app.services.vector_store import delete_document_chunks, index_chunks
+from app.schemas.document import DocumentRead, DocumentUpdate
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 
@@ -108,3 +109,35 @@ def delete_document(
     (UPLOAD_DIR / document.stored_filename).unlink(missing_ok=True)
     db.delete(document)
     db.commit()
+
+@router.patch("/{document_id}", response_model=DocumentRead)
+def update_document(
+    document_id: int,
+    data: DocumentUpdate,
+    db: Session = Depends(get_db),
+    _admin: User = Depends(require_hr_admin),
+):
+    document = db.get(Document, document_id)
+    if document is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
+
+    if data.title is not None and data.title.strip():
+        document.title = data.title.strip()
+    if data.access_level is not None:
+        document.access_level = data.access_level.value
+
+    # Vectors carry the title and access level, so re-index them to stay in sync
+    path = UPLOAD_DIR / document.stored_filename
+    try:
+        _, chunks = process_pdf(path)
+        delete_document_chunks(document.id)
+        index_chunks(document.id, document.title, document.access_level, chunks)
+    except (PDFProcessingError, FileNotFoundError):
+        db.rollback()
+        raise HTTPException(
+            status.HTTP_500_INTERNAL_SERVER_ERROR, "Could not re-index the document"
+        )
+
+    db.commit()
+    db.refresh(document)
+    return document
