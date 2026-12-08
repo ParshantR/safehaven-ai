@@ -3,8 +3,8 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from app.services.pdf_processor import Chunk  # noqa: E402
-from app.services.vector_store import (  # noqa: E402
+from app.services.pdf_processor import Chunk
+from app.services.vector_store import (
     delete_document_chunks,
     index_chunks,
     search,
@@ -13,7 +13,11 @@ from app.services.vector_store import (  # noqa: E402
 TEST_DOC_ID = 999999
 
 general = [
-    Chunk("Employees receive 8 weeks of paid parental leave after the birth or adoption of a child.", 12),
+        Chunk(
+        "Employees receive 8 weeks of paid parental leave after the birth "
+        "or adoption of a child.",
+        12,
+    ),
     Chunk("All staff must wear safety helmets and steel-toe boots inside the warehouse.", 4),
     Chunk("Vacation requests must be submitted at least two weeks in advance.", 7),
 ]

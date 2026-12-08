@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import require_hr_admin
 from app.core.database import get_db
-from app.models.user import User, UserRole
+from app.models.user import User
 from app.schemas.user import RoleUpdate, UserRead
 
 router = APIRouter(prefix="/admin", tags=["Admin"])

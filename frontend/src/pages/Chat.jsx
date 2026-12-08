@@ -21,8 +21,10 @@ export default function Chat() {
   }, []);
 
   useEffect(() => {
-    loadConversations();
-  }, [loadConversations]);
+    apiGet("/chat/conversations")
+      .then(setConversations)
+      .catch((err) => setError(err.message));
+  }, []);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });

@@ -1,6 +1,6 @@
 import logging
+from datetime import UTC, datetime
 
-from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -48,7 +48,7 @@ def chat(
     except LLMError as exc:
         db.rollback()
         logger.error("LLM failed: %r", exc.__cause__)
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(exc))
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(exc)) from exc
 
     db.add(Message(conversation_id=conversation.id, role="user", content=data.question))
     db.add(
@@ -60,7 +60,7 @@ def chat(
             citations=[c.model_dump() for c in result.citations],
         )
     )
-    conversation.updated_at = datetime.now(timezone.utc)
+    conversation.updated_at = datetime.now(UTC)
     db.commit()
 
     result.conversation_id = conversation.id

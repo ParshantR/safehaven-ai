@@ -42,7 +42,7 @@ def index_chunks(
                 "text": chunk.text,
             },
         )
-        for chunk, vector in zip(chunks, vectors)
+        for chunk, vector in zip(chunks, vectors, strict=False)
     ]
     get_client().upsert(collection_name=settings.qdrant_collection, points=points)
 

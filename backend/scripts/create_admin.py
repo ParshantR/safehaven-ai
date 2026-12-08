@@ -5,12 +5,12 @@ from pathlib import Path
 # Lets the script import from the "app" package
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from sqlalchemy import select  # noqa: E402
+from sqlalchemy import select
 
-from app import models  # noqa: E402,F401
-from app.core.database import Base, SessionLocal, engine  # noqa: E402
-from app.core.security import hash_password  # noqa: E402
-from app.models.user import User, UserRole  # noqa: E402
+from app import models  # noqa: F401
+from app.core.database import Base, SessionLocal, engine
+from app.core.security import hash_password
+from app.models.user import User, UserRole
 
 
 def main():

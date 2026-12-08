@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiGet, apiPatch } from "../api/client";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
+import useAutoClear from "../hooks/useAutoClear";
 
 export default function UsersPanel() {
   const { user: me } = useAuth();
@@ -18,8 +19,10 @@ export default function UsersPanel() {
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    apiGet("/admin/users")
+      .then(setUsers)
+      .catch((err) => setError(err.message));
+  }, []);
 
   async function changeRole(u, role) {
     setError("");

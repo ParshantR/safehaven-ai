@@ -23,8 +23,10 @@ export default function DocumentsPanel() {
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    apiGet("/documents")
+      .then(setDocuments)
+      .catch((err) => setError(err.message));
+  }, []);
 
   async function handleUpload(event) {
     event.preventDefault();

@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from app.services.llm import LLMError, generate_answer  # noqa: E402
+from app.services.llm import LLMError, generate_answer
 
 try:
     answer = generate_answer(

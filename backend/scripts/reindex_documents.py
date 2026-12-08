@@ -3,14 +3,14 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from sqlalchemy import select  # noqa: E402
+from sqlalchemy import select
 
-from app import models  # noqa: E402,F401
-from app.core.config import BASE_DIR, settings  # noqa: E402
-from app.core.database import SessionLocal  # noqa: E402
-from app.models.document import Document  # noqa: E402
-from app.services.pdf_processor import PDFProcessingError, process_pdf  # noqa: E402
-from app.services.vector_store import delete_document_chunks, index_chunks  # noqa: E402
+from app import models  # noqa: F401
+from app.core.config import BASE_DIR, settings
+from app.core.database import SessionLocal
+from app.models.document import Document
+from app.services.pdf_processor import PDFProcessingError, process_pdf
+from app.services.vector_store import delete_document_chunks, index_chunks
 
 UPLOAD_DIR = BASE_DIR / settings.upload_dir
 
